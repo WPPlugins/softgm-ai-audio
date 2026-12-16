@@ -1,0 +1,38 @@
+/* SoftGM AI Audio — live balance loader */
+.ai-audio-balance { position: relative; transition: opacity .25s ease, filter .25s ease; }
+.ai-audio-balance.is-loading {
+    opacity: .55;
+    background: linear-gradient(100deg, transparent 30%, rgba(124,58,237,.18) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: ai-audio-shimmer 1.2s linear infinite;
+    border-radius: 6px;
+}
+.ai-audio-balance.is-updated { animation: ai-audio-pop .6s ease; }
+@keyframes ai-audio-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes ai-audio-pop { 0% { transform: scale(1); } 35% { transform: scale(1.08); color: #059669; } 100% { transform: scale(1); } }
+
+.ai-audio-balance-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 500; color: #6b7280;
+    margin-top: 4px; direction: rtl;
+}
+.ai-audio-balance-status.is-error { color: #b91c1c; }
+.ai-audio-balance-status .ai-audio-spin {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 2px solid #ddd6fe; border-top-color: #7c3aed;
+    animation: ai-audio-rotate .7s linear infinite; flex: none;
+}
+@keyframes ai-audio-rotate { to { transform: rotate(360deg); } }
+
+.ai-audio-balance-refresh {
+    border: 0; background: transparent; padding: 0 2px; cursor: pointer;
+    color: inherit; opacity: .6; vertical-align: middle; line-height: 1;
+}
+.ai-audio-balance-refresh:hover { opacity: 1; }
+.ai-audio-balance-refresh .dashicons { font-size: 14px; width: 14px; height: 14px; }
+.ai-audio-balance-refresh.is-spinning .dashicons,
+[data-ai-refresh-balance].is-spinning .dashicons { animation: ai-audio-rotate .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .ai-audio-balance.is-loading, .ai-audio-balance.is-updated,
+    .ai-audio-spin, .is-spinning .dashicons { animation: none !important; }
+}

@@ -1,0 +1,72 @@
+/* Admin Metabox Styles */
+.ai-meta-field {
+                    margin-bottom: 11px
+                }
+
+                .ai-meta-label {
+                    display: block;
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                    font-size: 12px;
+                    color: #374151
+                }
+
+                .ai-meta-select {
+                    width: 100%;
+                    border-radius: 4px;
+                    padding: 4px 6px;
+                    border: 1px solid #d1d5db;
+                    font-size: 11px;
+                    white-space: normal;
+                    overflow: visible;
+                    text-overflow: ellipsis;
+                    height: auto;
+                    min-height: 28px
+                }
+
+                .ai-meta-checkbox {
+                    display: flex;
+                    align-items: center;
+                    gap: 7px;
+                    margin-bottom: 11px
+                }
+
+                .ai-status-box {
+                    padding: 8px 10px;
+                    border-radius: 6px;
+                    font-size: 12px;
+                    margin-bottom: 10px;
+                    line-height: 1.5
+                }
+
+                .ai-cost-box {
+                    background: #f0fdf4;
+                    border: 1px solid #bbf7d0;
+                    border-radius: 6px;
+                    padding: 8px 10px;
+                    margin-bottom: 10px;
+                    font-size: 12px
+                }
+
+                .ai-btn-full {
+                    width: 100%;
+                    margin-top: 5px !important;
+                    font-size: 12px !important;
+                    height: 30px !important;
+                    line-height: 28px !important
+                }
+
+                .ai-btn-danger {
+                    border-color: #ef4444 !important;
+                    color: #ef4444 !important
+                }
+
+                .ai-btn-warning {
+                    border-color: #f59e0b !important;
+                    color: #92400e !important
+                }
+
+                .ai-btn-green {
+                    border-color: #10b981 !important;
+                    color: #065f46 !important
+                }

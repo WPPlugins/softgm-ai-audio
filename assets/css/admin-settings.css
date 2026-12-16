@@ -1,0 +1,516 @@
+/* Admin Settings Styles */
+    .ai-audio-admin-wrap {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .ai-audio-admin-wrap *,
+    .ai-audio-admin-wrap *::before,
+    .ai-audio-admin-wrap *::after {
+        box-sizing: border-box;
+    }
+
+    .ai-audio-admin-wrap input,
+    .ai-audio-admin-wrap select,
+    .ai-audio-admin-wrap textarea,
+    .ai-audio-admin-wrap button,
+    .ai-audio-admin-wrap table,
+    .ai-audio-admin-wrap h1,
+    .ai-audio-admin-wrap h2,
+    .ai-audio-admin-wrap h3,
+    .ai-audio-admin-wrap h4,
+    .ai-audio-admin-wrap p,
+    .ai-audio-admin-wrap a,
+    .ai-audio-admin-wrap span:not(.dashicons) {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Strictly preserve WordPress Dashicons font-family */
+    .ai-audio-admin-wrap .dashicons,
+    .ai-audio-admin-wrap .dashicons:before,
+    .ai-audio-admin-wrap .dashicons::before,
+    .ai-audio-admin-wrap [class*="dashicons-"],
+    .ai-audio-admin-wrap [class*="dashicons-"]:before,
+    .ai-audio-admin-wrap [class*="dashicons-"]::before {
+        font-family: dashicons !important;
+        font-style: normal !important;
+        font-weight: 400 !important;
+        font-variant: normal !important;
+        text-transform: none !important;
+        line-height: 1 !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-decoration: none !important;
+        speak: never;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .ai-audio-tab-content {
+        display: none
+    }
+
+    .ai-audio-tab-content.active {
+        display: block;
+        animation: wp-fade-in 0.3s ease-out
+    }
+
+    @keyframes wp-fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(6px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    @keyframes ai-spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .ai-spin {
+        display: inline-block;
+        animation: ai-spin 1s linear infinite;
+    }
+
+    .ai-audio-tabs-container {
+        display: flex;
+        background: #f1f5f9;
+        padding: 6px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        width: fit-content;
+        border: 1px solid #e2e8f0;
+        flex-wrap: wrap;
+        gap: 4px
+    }
+
+    .ai-audio-tab-btn {
+        background: none;
+        border: none;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 8px;
+        color: #475569;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 !important
+    }
+
+    .ai-audio-tab-btn .dashicons {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        line-height: 18px;
+        color: inherit;
+    }
+
+    .ai-audio-tab-btn:hover {
+        color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.06)
+    }
+
+    .ai-audio-tab-btn.active {
+        background: #8b5cf6;
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25)
+    }
+
+    .ai-audio-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+        position: relative;
+        overflow: hidden
+    }
+
+    .ai-audio-card {
+        background: #fff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+        transition: all 0.3s;
+        position: relative
+    }
+
+    .ai-audio-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+        border-radius: 16px 16px 0 0
+    }
+
+    .ai-audio-admin-wrap input[type="text"],
+    .ai-audio-admin-wrap input[type="password"],
+    .ai-audio-admin-wrap input[type="email"],
+    .ai-audio-admin-wrap input[type="number"] {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 9px 12px !important;
+        color: #1e293b !important;
+        font-size: 14px !important;
+        height: 42px !important;
+        width: 100% !important;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+        transition: all 0.2s !important
+    }
+
+    .ai-audio-admin-wrap select {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 9px 12px !important;
+        color: #1e293b !important;
+        font-size: 13px !important;
+        height: auto !important;
+        min-height: 42px !important;
+        width: 100% !important;
+        transition: all 0.2s !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: ellipsis !important
+    }
+
+    .ai-audio-admin-wrap textarea {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 10px 14px !important;
+        color: #1e293b !important;
+        font-size: 14px !important;
+        width: 100% !important;
+        min-height: 100px !important;
+        transition: all 0.2s !important
+    }
+
+    .ai-audio-admin-wrap input:focus,
+    .ai-audio-admin-wrap select:focus,
+    .ai-audio-admin-wrap textarea:focus {
+        background: #fff !important;
+        outline: none !important;
+        border-color: #8b5cf6 !important;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12) !important
+    }
+
+    .ai-audio-admin-wrap .button-primary,
+    .ai-audio-admin-wrap button[type="submit"] {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important;
+        border: none !important;
+        color: #fff !important;
+        font-weight: 700 !important;
+        height: 42px !important;
+        line-height: 42px !important;
+        padding: 0 25px !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35) !important;
+        text-shadow: none !important;
+        transition: all 0.2s !important;
+        cursor: pointer
+    }
+
+    .ai-audio-admin-wrap .button-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(139, 92, 246, 0.45) !important
+    }
+
+    .ai-audio-admin-wrap .button-secondary {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #475569 !important;
+        border-radius: 8px !important;
+        height: 38px !important;
+        line-height: 36px !important;
+        padding: 0 16px !important;
+        transition: all 0.2s !important
+    }
+
+    .ai-audio-admin-wrap .wp-list-table {
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 12px !important;
+        overflow: hidden;
+        border-collapse: separate !important;
+        margin-top: 15px;
+        table-layout: fixed;
+        word-break: break-word
+    }
+
+    .ai-audio-admin-wrap .wp-list-table th {
+        background: #f8fafc !important;
+        color: #475569 !important;
+        font-weight: 700 !important;
+        font-size: 11px !important;
+        border-bottom: 2px solid #e2e8f0 !important;
+        padding: 10px 8px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .ai-audio-admin-wrap .wp-list-table td {
+        padding: 10px 8px !important;
+        font-size: 12px !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        overflow: hidden;
+        vertical-align: middle
+    }
+
+    .widget-stat-card {
+        background: #f8fafc;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s
+    }
+
+    .widget-stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        background: #fff
+    }
+
+    .wp-ticket-row-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        transition: all 0.2s;
+        margin-bottom: 8px
+    }
+
+    .wp-ticket-row-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border-color: #cbd5e1;
+        background: #fff
+    }
+
+    .wp-chat-container-styled {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 320px;
+        overflow-y: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        background: #fafbfe
+    }
+
+    .wp-chat-bubble {
+        padding: 10px 14px;
+        border-radius: 12px;
+        max-width: 82%;
+        line-height: 1.6;
+        font-size: 13px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04)
+    }
+
+    .wp-chat-bubble.user {
+        background: #fff;
+        color: #1e293b;
+        align-self: flex-start;
+        border-right: 3px solid #06b6d4
+    }
+
+    .wp-chat-bubble.admin {
+        background: #f5f3ff;
+        color: #4c1d95;
+        align-self: flex-end;
+        border-left: 3px solid #8b5cf6
+    }
+
+    .wp-chat-bubble.system {
+        background: #fefce8;
+        color: #713f12;
+        align-self: center;
+        border: 1px dashed #fbbf24;
+        max-width: 95%
+    }
+
+    .wp-chat-meta {
+        font-size: 10px;
+        color: #94a3b8;
+        margin-top: 4px
+    }
+
+    .wp-chat-attachment {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    .wp-chat-attachment a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: #4338ca;
+        font-size: 11px;
+        font-weight: 600;
+        background: #eef2ff;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+        transition: all 0.2s;
+    }
+
+    .wp-chat-attachment a:hover {
+        background: #e0e7ff;
+        border-color: #a5b4fc;
+        transform: translateY(-1px);
+    }
+
+    .wp-chat-img-thumb {
+        width: 34px;
+        height: 34px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+    }
+
+    .wp-ticket-att-preview-box {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        padding: 6px 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        width: fit-content;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .wp-ticket-att-preview-box img {
+        width: 36px;
+        height: 36px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .wp-ticket-att-preview-box .att-name {
+        font-size: 11px;
+        color: #475569;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+    .wp-ticket-att-preview-box .att-remove {
+        background: none;
+        border: none;
+        color: #ef4444;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+        transition: transform 0.15s;
+    }
+
+    .wp-ticket-att-preview-box .att-remove:hover {
+        transform: scale(1.2);
+    }
+
+    .pkg-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative
+    }
+
+    .pkg-card:hover,
+    .pkg-card.selected {
+        border-color: #8b5cf6;
+        background: #faf5ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(139, 92, 246, 0.12)
+    }
+
+    .pkg-card.selected::after {
+        content: '✓';
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        background: #8b5cf6;
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: bold
+    }
+
+    .engine-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 100px;
+        font-size: 11px;
+        font-weight: 700
+    }
+
+    .engine-badge.enabled {
+        background: #d1fae5;
+        color: #065f46
+    }
+
+    .engine-badge.disabled {
+        background: #fee2e2;
+        color: #991b1b
+    }
+
+
+
+/* Player Tab Controls */
+        .aap-toggle-wrap{display:flex;justify-content:space-between;align-items:flex-start;background:#f8fafc;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0}
+        .aap-toggle-info strong{display:block;font-size:13px;font-weight:600;color:#1e293b}
+        .aap-toggle-info span{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
+        .aap-toggle-switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0;margin-right:12px}
+        .aap-toggle-switch input{position:absolute;opacity:0;width:44px;height:24px;margin:0;cursor:pointer;z-index:2;inset:0}
+        .aap-toggle-track{position:absolute;inset:0;background:#cbd5e1;border-radius:24px;transition:background .25s;pointer-events:none}
+        .aap-toggle-thumb{position:absolute;top:3px;right:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
+        .aap-toggle-switch input:checked ~ .aap-toggle-track{background:#8b5cf6}
+        .aap-toggle-switch input:checked ~ .aap-toggle-thumb{transform:translateX(-20px)}
+        .aap-pos-label{display:flex;align-items:center;gap:8px;background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:12px;font-weight:600;color:#374151;transition:all .2s}
+        .aap-pos-label:has(input:checked){border-color:#8b5cf6;background:#faf5ff;color:#5b21b6}
+        .aap-hl-label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px}
+        .aap-hl-label input{width:16px;height:16px;cursor:pointer;accent-color:#8b5cf6}
+
+
+/* ── ردیف‌های سوییچ‌دار (کل ردیف قابل کلیک، هدف لمس بزرگ) ── */
+.aap-check-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;padding:14px 16px;min-height:52px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.aap-check-row:hover{border-color:#c4b5fd;background:#faf5ff}
+.aap-check-row:has(input[type=checkbox]:checked){border-color:#a78bfa;background:#faf5ff}
+.aap-check-row:has(input[type=checkbox]:focus-visible){outline:2px solid #8b5cf6;outline-offset:2px}
+.aap-check-row input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;-webkit-appearance:none;appearance:none}
+.aap-check-row .aap-check-info{display:block;min-width:0;pointer-events:none}
+.aap-check-row .aap-check-info strong{display:block;font-size:12.5px;font-weight:600;color:#334155;line-height:1.6}
+.aap-check-row .aap-check-info span{display:block;font-size:11px;color:#64748b;line-height:1.6}
+.aap-check-row .aap-sw{position:relative;display:block;width:44px;height:24px;flex-shrink:0;pointer-events:none}
+.aap-check-row input[type=checkbox]:checked ~ .aap-sw .aap-toggle-track{background:#8b5cf6}
+.aap-check-row input[type=checkbox]:checked ~ .aap-sw .aap-toggle-thumb{transform:translateX(-20px)}
